@@ -1,0 +1,66 @@
+/* Скарбничка знань — базові стилі сторінок, шапка й підвал. Лише токени з tokens.css; числа — тільки в @media (= bp-tablet 600, bp-desktop 1024). */
+
+/* ---------- Основа ---------- */
+html{scroll-padding-top:var(--space-5)}
+body{margin:0;font:var(--type-body);background:var(--bg);color:var(--ink);text-rendering:optimizeLegibility}
+img,svg,video{max-width:100%;height:auto}
+:where(h1,h2,h3,h4){margin:0 0 var(--space-4);color:var(--ink);hyphens:auto;overflow-wrap:break-word;text-wrap:balance}
+h1{font:var(--type-h1)}
+h2{font:var(--type-h2)}
+h3{font:var(--type-h3)}
+h4{font:var(--type-h4)}
+@media (max-width:599px){h1{font:var(--type-h1-m)}h2{font:var(--type-h2-m)}h3{font:var(--type-h3-m)}}
+p{margin:0 0 var(--space-4)}
+:where(p,li,dd){hyphens:auto;overflow-wrap:break-word}
+a{color:var(--brand);text-underline-offset:var(--lift-3)}
+a:hover{text-decoration-thickness:var(--stroke-2)}
+:focus-visible{outline:var(--stroke-3) solid var(--focus);outline-offset:var(--focus-offset)}
+.sk-lead{font:var(--type-body-lg)}
+.sk-note{margin:0;color:var(--ink-soft);font:600 var(--text-body)/1.5 var(--font-body)}
+/* Відповідь FAQ приходить абзацами з редактора — останній без нижнього відступу. */
+.sk-faq__a>:last-child{margin-bottom:0}
+
+/* Посилання «Перейти до змісту»: видиме лише у фокусі з клавіатури. */
+.sk-skip{position:absolute;left:var(--space-4);top:var(--space-4);z-index:10;padding:var(--space-3) var(--space-5);background:var(--surface);color:var(--brand);font:var(--type-label);border-radius:var(--radius-lg);box-shadow:var(--shadow-card);transform:translateY(calc(-100% - var(--space-6)))}
+.sk-skip:focus{transform:none}
+.sk-main:focus{outline:none}
+
+/* ---------- Шапка ---------- */
+.sk-header{background:var(--surface);border-bottom:var(--stroke-2) solid var(--line)}
+.sk-header__inner{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3) var(--space-4);padding-block:var(--space-3)}
+.sk-header__logo{display:block;flex:none;border-radius:var(--radius-sm)}
+.sk-header__logo img{display:block;width:auto;height:var(--size-btn-lg)}
+/* Комп'ютер: логотип, меню й дії в один рядок; якщо пунктів багато, вони переносяться всередині меню. */
+.sk-header__nav{flex:1 1 0;min-width:0}
+.sk-header__actions{display:flex;align-items:center;gap:var(--space-4);margin-left:auto}
+/* Планшет і телефон: логотип і дії — перший рядок, меню — другий, на всю ширину. */
+@media (max-width:1023px){.sk-header__nav{order:3;flex-basis:100%}}
+.sk-menu{display:flex;flex-wrap:wrap;gap:var(--touch-adult-gap);margin:0;padding:0;list-style:none}
+.sk-menu a{display:inline-flex;align-items:center;min-height:var(--touch-adult-min);padding:0 var(--space-2);border-radius:var(--radius-full);color:var(--ink);font:var(--type-label);text-decoration:none}
+.sk-menu a:hover{background:var(--bg);text-decoration:underline}
+.sk-menu .current-menu-item>a,.sk-menu a[aria-current]{color:var(--brand);text-decoration:underline}
+/* Телефон: знак замість горизонтального логотипа, меню окремим рядком під логотипом і діями. */
+@media (max-width:599px){
+ .sk-header__inner{column-gap:var(--space-2)}
+ .sk-header__logo img{height:var(--touch-adult-min)}
+ .sk-header__actions{gap:var(--space-2)}
+}
+
+/* ---------- Зміст ---------- */
+.sk-page{padding-block:var(--space-9)}
+@media (max-width:1023px){.sk-page{padding-block:var(--space-8)}}
+@media (max-width:599px){.sk-page{padding-block:var(--space-7)}}
+.sk-entry+.sk-entry{margin-top:var(--space-7)}
+.sk-entry__title a{color:inherit;text-decoration:none}
+.sk-entry__content{font:var(--type-body-lg)}
+.sk-page>.sk-btn{margin-top:var(--space-5)}
+
+/* ---------- Підвал ---------- */
+.sk-footer{background:var(--surface);border-top:var(--stroke-2) solid var(--line);padding-block:var(--space-6)}
+.sk-footer__inner{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-4)}
+.sk-footer__mark{display:flex;align-items:center;gap:var(--space-3)}
+.sk-footer__mark img{flex:none;width:var(--size-step-num);height:var(--size-step-num)}
+.sk-footer__navs{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-5)}
+.sk-footer .sk-menu{column-gap:var(--space-5)}
+.sk-footer .sk-menu a{padding:0;color:var(--brand);font:var(--type-body-strong);text-decoration:underline}
+.sk-footer .sk-menu a:hover{background:none;text-decoration-thickness:var(--stroke-2)}

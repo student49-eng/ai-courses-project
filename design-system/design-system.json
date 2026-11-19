@@ -1,0 +1,129 @@
+{
+ "v": 3,
+ "assetGroups": {
+  "Icons": {
+   "files": {
+    "subject-creat.svg": {
+     "blob": "9f888c3b3b44ea886d1f1826205ceab9",
+     "name": "subject-creat.svg",
+     "size": 1046,
+     "type": "image/svg+xml"
+    },
+    "subject-emo.svg": {
+     "blob": "30c3a269dc7600723c290ed23dcc264b",
+     "name": "subject-emo.svg",
+     "size": 961,
+     "type": "image/svg+xml"
+    },
+    "subject-eng.svg": {
+     "blob": "ae248262260d2d53a6382c24a4cbc4c2",
+     "name": "subject-eng.svg",
+     "size": 969,
+     "type": "image/svg+xml"
+    },
+    "subject-logic.svg": {
+     "blob": "c168773b719188367246ea4204d7b1ad",
+     "name": "subject-logic.svg",
+     "size": 987,
+     "type": "image/svg+xml"
+    },
+    "subject-math.svg": {
+     "blob": "63a73a6a9c75c42955b31f08dc892d99",
+     "name": "subject-math.svg",
+     "size": 999,
+     "type": "image/svg+xml"
+    },
+    "subject-neuro.svg": {
+     "blob": "a990a8428cf0a58564abdf2d19e0c583",
+     "name": "subject-neuro.svg",
+     "size": 922,
+     "type": "image/svg+xml"
+    },
+    "subject-read.svg": {
+     "blob": "3d3a271638273ccaad891adbf66dc0b7",
+     "name": "subject-read.svg",
+     "size": 859,
+     "type": "image/svg+xml"
+    },
+    "subject-world.svg": {
+     "blob": "d6541c38504f7e6582dbffb01b1b0560",
+     "name": "subject-world.svg",
+     "size": 972,
+     "type": "image/svg+xml"
+    },
+    "subject-write.svg": {
+     "blob": "7544a950575a356a16f38e42aefc2d6d",
+     "name": "subject-write.svg",
+     "size": 929,
+     "type": "image/svg+xml"
+    }
+   },
+   "name": "Icons",
+   "order": [
+    "subject-read.svg",
+    "subject-math.svg",
+    "subject-write.svg",
+    "subject-logic.svg",
+    "subject-world.svg",
+    "subject-eng.svg",
+    "subject-emo.svg",
+    "subject-neuro.svg",
+    "subject-creat.svg"
+   ],
+   "tile": "s"
+  },
+  "Logos": {
+   "files": {
+    "logo-horizontal.svg": {
+     "blob": "058cf22393075f7108660f2174d232db",
+     "name": "logo-horizontal.svg",
+     "size": 18971,
+     "type": "image/svg+xml"
+    },
+    "logo-mark.svg": {
+     "blob": "985ef99b0ebf4a8a4ef8a32b390fb907",
+     "name": "logo-mark.svg",
+     "size": 1319,
+     "type": "image/svg+xml"
+    },
+    "logo-stacked.svg": {
+     "blob": "12534e466facdcc5102cf4a217557169",
+     "name": "logo-stacked.svg",
+     "size": 24526,
+     "type": "image/svg+xml"
+    }
+   },
+   "name": "Logos",
+   "order": [
+    "logo-mark.svg",
+    "logo-horizontal.svg",
+    "logo-stacked.svg"
+   ],
+   "tile": "l"
+  }
+ },
+ "blobs": {},
+ "createdOnFiles": {
+  "at": "2026-10-28T19:12:54Z",
+  "v": 1
+ },
+ "docs": {
+  "readme": "project/README.md",
+  "sections": []
+ },
+ "groups": [
+  "Logos",
+  "Icons"
+ ],
+ "lastChange": {
+  "by": "ОЛЬГА",
+  "at": "2026-11-01T14:35:21Z",
+  "via": "Claude (Cowork)",
+  "note": "README: перевірка мов на 360 і 1280px, без 768"
+ },
+ "layout": "files",
+ "libraries": [],
+ "namespace": "Skarbnychka",
+ "sections": {},
+ "title": "Скарбничка знань"
+}

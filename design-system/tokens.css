@@ -1,0 +1,209 @@
+/* Скарбничка знань - generated from tokens.json, do not edit by hand */
+@font-face{font-family:"Rubik";src:url("fonts/Rubik-Variable.woff2") format("woff2");font-weight:300 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Nunito";src:url("fonts/Nunito-Variable.woff2") format("woff2");font-weight:200 1000;font-style:normal;font-display:swap}
+:root{
+  --font-heading: "Rubik", "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* color */
+  --brand: #0A5C66;
+  --cta: #FFB81F;
+  --ink: #1E2B38;
+  --bg: #FBF5E9;
+  --surface: #FFFFFF;
+  --on-brand: #FFFFFF;
+  --ink-soft: #4F5E6B;
+  --brand-soft: #E1F1F0;
+  --brand-edge: #073F47;
+  --cta-hover: #FFC84D;
+  --cta-active: #F5A800;
+  --cta-edge: #B06F00;
+  --line: #DDD3BD;
+  --line-control: #6F7C88;
+  --focus: #17407A;
+  --disabled-bg: #E7E0D0;
+  --disabled-ink: #5F594B;
+  --locked-bg: #E4DDCC;
+  --locked-ink: #5E584B;
+  --locked-line: #857B64;
+  --map-sea: #D8EEEB;
+  --map-sand: #F3E6C4;
+  --map-route: #A67B2B;
+  --on-cta: #1E2B38;
+  --on-subj: #FFFFFF;
+  --on-ok: #FFFFFF;
+  --on-retry: #FFFFFF;
+  --accent: var(--cta);
+  --border: var(--line-control);
+  --success: var(--ok);
+  --success-soft: var(--ok-soft);
+  --success-ink: var(--ok-ink);
+  --error: var(--retry);
+  --error-soft: var(--retry-soft);
+  --error-ink: var(--retry-ink);
+  --progress-fill: var(--brand);
+  --progress-track: var(--locked-bg);
+  --highlight: rgba(255,255,255,0.35);
+  --highlight-strong: rgba(255,255,255,0.55);
+  --ok: #1F9D63;
+  --ok-soft: #DFF5E8;
+  --ok-ink: #0F5E3A;
+  --retry: #C2680F;
+  --retry-soft: #FFEBD0;
+  --retry-ink: #7A4100;
+  --subj-read: #B8222F;
+  --subj-read-soft: #FCE6E8;
+  --subj-read-deep: #8A1424;
+  --subj-math: #2B5FD0;
+  --subj-math-soft: #E4ECFB;
+  --subj-math-deep: #1B3F95;
+  --subj-write: #5A32B8;
+  --subj-write-soft: #EEE8FA;
+  --subj-write-deep: #43238F;
+  --subj-logic: #0B8A8F;
+  --subj-logic-soft: #DCF3F4;
+  --subj-logic-deep: #0A5559;
+  --subj-world: #209151;
+  --subj-world-soft: #E0F4E8;
+  --subj-world-deep: #1B6034;
+  --subj-eng: #0C89C0;
+  --subj-eng-soft: #DDF1FB;
+  --subj-eng-deep: #0D5C8A;
+  --subj-emo: #CC6305;
+  --subj-emo-soft: #FDEBD9;
+  --subj-emo-deep: #8A3A08;
+  --subj-neuro: #788509;
+  --subj-neuro-soft: #EEF3CF;
+  --subj-neuro-deep: #4A5900;
+  --subj-creat: #D63A94;
+  --subj-creat-soft: #FCE5F1;
+  --subj-creat-deep: #8B1B5A;
+  /* spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  /* radius */
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-xl: 40px;
+  --radius-full: 999px;
+  /* shadow */
+  --shadow-card: 0 1px 2px rgba(30,43,56,0.06), 0 8px 24px rgba(30,43,56,0.08);
+  --shadow-card-hover: 0 2px 4px rgba(30,43,56,0.08), 0 14px 32px rgba(30,43,56,0.14);
+  --shadow-cta: inset 0 2px 0 rgba(255,255,255,0.55), 0 5px 0 #B06F00, 0 10px 18px rgba(176,111,0,0.28);
+  --shadow-cta-hover: inset 0 2px 0 rgba(255,255,255,0.55), 0 7px 0 #B06F00, 0 14px 22px rgba(176,111,0,0.32);
+  --shadow-cta-active: inset 0 2px 0 rgba(255,255,255,0.35), 0 1px 0 #B06F00;
+  --shadow-secondary: 0 4px 0 #BFD9D6;
+  --shadow-secondary-hover: 0 6px 0 #BFD9D6;
+  --shadow-secondary-active: 0 1px 0 #BFD9D6;
+  /* touch */
+  --touch-adult-min: 48px;
+  --touch-adult-gap: 8px;
+  --touch-child-min: 72px;
+  --touch-child-drag: 96px;
+  --touch-child-gap: 16px;
+  /* layout */
+  --layout-max: 1200px;
+  --layout-form-max: 480px;
+  --layout-text-max: 68ch;
+  --bp-tablet: 600px;
+  --bp-desktop: 1024px;
+  --screen-phone: 360px;
+  --bp-narrow: 560px;
+  --gutter-phone: 16px;
+  --gutter-tablet: 24px;
+  --gutter-desktop: 32px;
+  /* text */
+  --text-caption: 14px;
+  --text-body: 16px;
+  --text-label: 17px;
+  --text-body-lg: 18px;
+  --text-btn-lg: 19px;
+  --text-child: 20px;
+  --text-tile: 22px;
+  --text-child-label: 24px;
+  --text-child-title: 36px;
+  /* size */
+  --size-icon-xs: 20px;
+  --size-icon-sm: 24px;
+  --size-icon-md: 32px;
+  --size-icon-chip: 36px;
+  --size-badge: 40px;
+  --size-step-num: 44px;
+  --size-btn-lg: 56px;
+  --size-guide: 64px;
+  --size-icon-tile: 72px;
+  --size-disc: 88px;
+  --size-disc-current: 112px;
+  --size-choice: 120px;
+  --size-node: 160px;
+  --size-age-card: 168px;
+  --size-check: 28px;
+  --size-progress: 12px;
+  --size-route-min: 24px;
+  --size-route-max: 96px;
+  --size-route-v: 36px;
+  --size-chevron: 18px;
+  /* stroke */
+  --stroke-1: 1px;
+  --stroke-2: 2px;
+  --stroke-3: 3px;
+  --stroke-4: 4px;
+  --stroke-5: 5px;
+  --stroke-6: 6px;
+  --stroke-8: 8px;
+  --focus-offset: 3px;
+  --lift-1: 2px;
+  --lift-2: 3px;
+  --lift-3: 4px;
+  --depth-1: 1px;
+  --depth-2: 5px;
+  --depth-3: 6px;
+  --depth-4: 7px;
+  --halo: 12px;
+  /* type */
+  --type-display: 800 56px/62px var(--font-heading);
+  --type-h1: 800 40px/48px var(--font-heading);
+  --type-h2: 700 32px/40px var(--font-heading);
+  --type-h3: 700 26px/34px var(--font-heading);
+  --type-h4: 700 20px/28px var(--font-heading);
+  --type-display-m: 800 38px/44px var(--font-heading);
+  --type-h1-m: 800 30px/38px var(--font-heading);
+  --type-h2-m: 700 26px/34px var(--font-heading);
+  --type-h3-m: 700 22px/30px var(--font-heading);
+  --type-body-lg: 500 18px/28px var(--font-body);
+  --type-body: 500 16px/26px var(--font-body);
+  --type-body-strong: 800 16px/26px var(--font-body);
+  --type-label: 800 17px/22px var(--font-body);
+  --type-caption: 600 14px/20px var(--font-body);
+  --type-child-title: 700 36px/44px var(--font-heading);
+  --type-child-label: 600 24px/30px var(--font-heading);
+  --type-child-text: 700 20px/30px var(--font-body);
+  --type-child-number: 800 72px/72px var(--font-body);
+  --type-child-letter: 800 112px/112px var(--font-body);
+}
+.type-display{font:var(--type-display);letter-spacing:-0.01em}
+.type-h1{font:var(--type-h1)}
+.type-h2{font:var(--type-h2)}
+.type-h3{font:var(--type-h3)}
+.type-h4{font:var(--type-h4)}
+.type-display-m{font:var(--type-display-m)}
+.type-h1-m{font:var(--type-h1-m)}
+.type-h2-m{font:var(--type-h2-m)}
+.type-h3-m{font:var(--type-h3-m)}
+.type-body-lg{font:var(--type-body-lg)}
+.type-body{font:var(--type-body)}
+.type-body-strong{font:var(--type-body-strong)}
+.type-label{font:var(--type-label)}
+.type-caption{font:var(--type-caption)}
+.type-child-title{font:var(--type-child-title)}
+.type-child-label{font:var(--type-child-label)}
+.type-child-text{font:var(--type-child-text)}
+.type-child-number{font:var(--type-child-number)}
+.type-child-letter{font:var(--type-child-letter)}

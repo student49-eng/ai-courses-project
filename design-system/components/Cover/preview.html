@@ -1,0 +1,32 @@
+<!-- @dsCard height=320 -->
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><title>Скарбничка знань</title>
+<style>
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-heading);overflow:hidden}
+.cover{position:relative;width:960px;height:320px;overflow:hidden}
+.art{position:absolute;top:0;left:480px;width:480px;height:320px}
+.art svg{display:block}
+.k-brand{fill:var(--brand)}.k-cta{fill:var(--cta)}.k-read{fill:var(--subj-read)}.k-world{fill:var(--subj-world)}.k-bg{fill:var(--bg)}
+.blk{rx:var(--radius-xl)}
+.words{position:absolute;left:var(--space-6);bottom:var(--space-6);width:420px}
+.name{margin:0;font-size:68px;line-height:.95;font-weight:800;color:var(--brand);letter-spacing:-.01em}
+.name span{color:var(--cta-edge)}
+.tag{margin:var(--space-3) 0 0;font:600 14px/20px var(--font-body);color:var(--ink-soft)}
+</style></head><body><div class="cover">
+<div class="art" aria-hidden="true"><svg viewBox="0 0 480 320" width="480" height="320">
+<!--
+ blocks      brand 200×272 (the identity slab, ≈45% of the box) · cta 224×128 (the gold, treasure) · subj-read 104×128 and subj-world 104×128 (two of the nine subject accents, small)
+ arrangement one tall slab on the left of the box, a wide gold block top-right, two small satellites under it, gutters space-4
+ pattern     discs (coins): a 2×4 grid of 32px discs cut into the slab in cta, a row of 3 discs cut into the gold block in bg — "soft, friendly, large radii; the literal motif is a coin from the treasure chest"
+ scales      gutters space-4 (16), outer margin space-4, corners radius-xl (40), discs rx = half of 32 = 16, grid pitch space-6 (32)+16
+-->
+<rect class="k-brand blk" x="16" y="24" width="200" height="272"/>
+<rect class="k-cta blk" x="232" y="24" width="224" height="128"/>
+<rect class="k-read blk" x="232" y="168" width="104" height="128"/>
+<rect class="k-world blk" x="352" y="168" width="104" height="128"/>
+<g class="k-cta"><circle cx="64" cy="80" r="16"/><circle cx="112" cy="80" r="16"/><circle cx="160" cy="80" r="16"/><circle cx="64" cy="128" r="16"/><circle cx="112" cy="128" r="16"/><circle cx="160" cy="128" r="16"/><circle cx="88" cy="176" r="16"/><circle cx="136" cy="176" r="16"/></g>
+<g class="k-bg"><circle cx="280" cy="88" r="16"/><circle cx="344" cy="88" r="16"/><circle cx="408" cy="88" r="16"/></g>
+</svg></div>
+<div class="words"><h1 class="name">Скарбничка <span>знань</span></h1><p class="tag">Подорож за скарбами знань для дітей 5–6 років</p></div>
+</div></body></html>

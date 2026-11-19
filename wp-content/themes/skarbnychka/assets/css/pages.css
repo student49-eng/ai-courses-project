@@ -1,0 +1,53 @@
+/* Скарбничка знань — секції сторінок (лендинг). Лише токени; числа — тільки в @media (= bp-tablet 600, bp-desktop 1024). */
+
+/* ---------- Секції ---------- */
+.sk-sec{padding-block:var(--space-9)}
+@media (max-width:1023px){.sk-sec{padding-block:var(--space-8)}}
+@media (max-width:599px){.sk-sec{padding-block:var(--space-7)}}
+.sk-sec--alt{background:var(--surface)}
+.sk-sec__title{margin:0 0 var(--space-6)}
+
+/* ---------- Перший екран: 7 + 5 колонок, на телефоні — текст, потім ілюстрація ---------- */
+.sk-hero{display:grid;grid-template-columns:7fr 5fr;gap:var(--space-7);align-items:center}
+@media (max-width:599px){.sk-hero{grid-template-columns:minmax(0,1fr);gap:var(--space-5)}}
+.sk-hero__text{display:flex;flex-direction:column;gap:var(--space-5);align-items:flex-start;min-width:0}
+.sk-hero__text>*{margin:0}
+.sk-hero__title{font:var(--type-display);letter-spacing:-0.01em}
+@media (max-width:599px){.sk-hero__title{font:var(--type-display-m)}}
+.sk-eyebrow{font:800 var(--text-body)/1.3 var(--font-body);color:var(--brand)}
+.sk-heroes{display:flex;justify-content:center;align-items:flex-end;gap:var(--space-2);aspect-ratio:4/3;padding:var(--space-6) var(--space-4) var(--space-4);background:var(--map-sea);border-radius:var(--radius-xl)}
+.sk-heroes svg{width:46%;height:auto}
+
+/* ---------- Коротко про програму ---------- */
+.sk-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-5);margin:0 0 var(--space-6);padding:0;list-style:none}
+@media (max-width:1023px){.sk-facts{grid-template-columns:minmax(0,1fr)}}
+.sk-fact{padding:var(--space-5);background:var(--bg);border:var(--stroke-2) solid var(--line);border-radius:var(--radius-lg)}
+.sk-fact h3{margin:0 0 var(--space-2)}
+.sk-fact p{margin:0}
+.sk-chips{display:flex;flex-wrap:wrap;gap:var(--space-3)}
+
+/* ---------- Вибір віку: 2 / 2 / 1 ---------- */
+.sk-ages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-5);max-width:calc(var(--layout-max) * 2 / 3)}
+@media (max-width:599px){.sk-ages{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- Сторінка програми ---------- */
+/* Назва сторінки довша за назву сайту — розмір h1, а не display. */
+.sk-hero__title--page{font:var(--type-h1);letter-spacing:normal}
+@media (max-width:599px){.sk-hero__title--page{font:var(--type-h1-m)}}
+.sk-entry__content>:first-child{margin-top:0}
+.sk-entry__content>:last-child{margin-bottom:0}
+.sk-entry__content :where(h2,h3):not(:first-child){margin-top:var(--space-7)}
+/* Плитки предметів: 3 / 2 / 1 колонки. */
+.sk-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-5)}
+@media (max-width:1023px){.sk-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:599px){.sk-tiles{grid-template-columns:minmax(0,1fr)}}
+.sk-tile--static,.sk-tile--static:hover{transform:none;box-shadow:var(--shadow-card)}
+.sk-tile--static .sk-tile__body{gap:var(--space-2)}
+.sk-ages--one{grid-template-columns:minmax(0,1fr);max-width:calc(var(--layout-max) / 3 + var(--space-9))}
+
+/* ---------- Безкоштовно, питання, контакти ---------- */
+.sk-free{display:flex;flex-direction:column;gap:var(--space-4);align-items:flex-start}
+.sk-free>*{margin:0}
+.sk-faq-wrap{max-width:calc(var(--layout-max) * 2 / 3)}
+.sk-contacts{display:flex;flex-direction:column;gap:var(--space-2)}
+.sk-contacts>*{margin:0}

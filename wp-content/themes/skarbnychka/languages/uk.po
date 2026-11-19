@@ -1,0 +1,233 @@
+# Скарбничка знань — переклад інтерфейсу теми українською.
+# Згенеровано з uk.l10n.php (tools/l10n-to-po.php); правте uk.l10n.php і перегенеруйте.
+msgid ""
+msgstr ""
+"Project-Id-Version: Skarbnychka\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Domain: skarbnychka\n"
+
+msgid "Main menu"
+msgstr "Головне меню"
+
+msgid "Footer menu"
+msgstr "Меню в підвалі"
+
+msgid "Skip to content"
+msgstr "Перейти до змісту"
+
+msgid "Site language"
+msgstr "Мова сайту"
+
+msgid "Log in"
+msgstr "Увійти"
+
+msgid "My cabinet"
+msgstr "Мій кабінет"
+
+msgid "Programmes"
+msgstr "Програми"
+
+msgid "Programme for 5-year-olds"
+msgstr "Програма для 5 років"
+
+msgid "Programme for 6-year-olds"
+msgstr "Програма для 6 років"
+
+msgid "Nothing here yet"
+msgstr "Тут поки що порожньо"
+
+msgid "Page not found"
+msgstr "Сторінку не знайдено"
+
+msgid "This page may have moved. Let’s go back to the start."
+msgstr "Можливо, сторінку перенесли. Повернімося на головну."
+
+msgid "Go to the home page"
+msgstr "На головну"
+
+msgid "Contact email"
+msgstr "Електронна пошта для контактів"
+
+msgid "Learn more"
+msgstr "Детальніше"
+
+msgid "Selected"
+msgstr "Обрано"
+
+msgid "Coming soon"
+msgstr "Незабаром"
+
+msgid "Programme complete"
+msgstr "Програму пройдено"
+
+msgid "%1$d of %2$d lesson"
+msgid_plural "%1$d of %2$d lessons"
+msgstr[0] "%1$d із %2$d уроку"
+msgstr[1] "%1$d із %2$d уроків"
+msgstr[2] "%1$d із %2$d уроків"
+
+msgid "Start"
+msgstr "Почати"
+
+msgid "Done"
+msgstr "Пройдено"
+
+msgid "Current"
+msgstr "Поточний"
+
+msgid "Locked"
+msgstr "Закрито"
+
+msgid "Lesson %d"
+msgstr "Урок %d"
+
+msgid "Let’s finish the previous lesson first"
+msgstr "Спершу пройдемо попередній урок"
+
+msgid "Reading"
+msgstr "Читання"
+
+msgid "Maths"
+msgstr "Математика"
+
+msgid "Writing"
+msgstr "Письмо"
+
+msgid "Logic and thinking"
+msgstr "Логіка та мислення"
+
+msgid "The world around us"
+msgstr "Навколишній світ"
+
+msgid "English"
+msgstr "Англійська мова"
+
+msgid "Emotional development"
+msgstr "Емоційний розвиток"
+
+msgid "Brain games"
+msgstr "Нейроігри"
+
+msgid "Creativity"
+msgstr "Творчість"
+
+msgid "School readiness · ages 5–6"
+msgstr "Підготовка до школи · 5–6 років"
+
+msgid "A half-year programme for learning at home. Your child sets off with you on a treasure hunt for knowledge, helped by a bunny and a turtle."
+msgstr "Піврічна програма для занять удома. Дитина разом із вами вирушає за скарбами знань — їх допомагають знайти зайчик і черепаха."
+
+msgid "Start for free"
+msgstr "Почати безкоштовно"
+
+msgid "No payments and no hidden fees."
+msgstr "Без оплати й прихованих платежів."
+
+msgid "The bunny and the turtle greet your child on the seashore"
+msgstr "Зайчик і черепаха вітають дитину на березі моря"
+
+msgid "The programme in brief"
+msgstr "Коротко про програму"
+
+msgid "9 subjects"
+msgstr "9 предметів"
+
+msgid "Reading, maths, writing, logic, the world around us, English, emotions, brain games and creativity."
+msgstr "Читання, математика, письмо, логіка, навколишній світ, англійська, емоції, нейроігри й творчість."
+
+msgid "Exercises for hand coordination, rhythm and cross-body moves, shown step by step."
+msgstr "Вправи на координацію рук, ритм і перехресні рухи з покроковим показом."
+
+msgid "At home with an adult"
+msgstr "Удома з дорослим"
+
+msgid "No teacher, no timetable: you read the instructions, your child does the tasks."
+msgstr "Без педагога й розкладу: ви читаєте інструкції, дитина виконує завдання."
+
+msgid "Choose an age"
+msgstr "Оберіть вік"
+
+msgid "5 years"
+msgstr "5 років"
+
+msgid "6 years"
+msgstr "6 років"
+
+msgid "A half-year programme: 24–26 weeks."
+msgstr "Програма на пів року: 24–26 тижнів."
+
+msgid "Free of charge"
+msgstr "Безкоштовно"
+
+msgid "Learning is completely free: no prices, no payments, no hidden fees. Signing up is only needed to save your child’s progress and rewards."
+msgstr "Навчання повністю безкоштовне: без цін, оплати й прихованих платежів. Реєстрація потрібна лише для того, щоб зберігати прогрес і нагороди дитини."
+
+msgid "Sign up"
+msgstr "Зареєструватися"
+
+msgid "Questions and answers"
+msgstr "Питання й відповіді"
+
+msgid "Is it really free?"
+msgstr "Це справді безкоштовно?"
+
+msgid "Yes. Learning is completely free, with no hidden payments. After signing up, all published lessons are available without limits."
+msgstr "Так. Навчання повністю безкоштовне, без прихованих платежів. Після реєстрації всі опубліковані уроки доступні без обмежень."
+
+msgid "Which age is it for?"
+msgstr "Для якого віку програма?"
+
+msgid "There are two programmes: for 5- and 6-year-olds. Each lasts half a year, about 24–26 weeks."
+msgstr "Є дві програми: для дітей 5 і 6 років. Кожна розрахована на пів року, орієнтовно 24–26 тижнів."
+
+msgid "Do we need a teacher?"
+msgstr "Чи потрібен педагог?"
+
+msgid "No. Your child learns at home with an adult: you read the instructions, and your child does the tasks and plays with the characters."
+msgstr "Ні. Дитина займається вдома разом із дорослим: ви читаєте інструкції, а дитина виконує завдання й грає з героями."
+
+msgid "Contacts"
+msgstr "Контакти"
+
+msgid "[email address]"
+msgstr "[електронна пошта]"
+
+msgid "We reply to messages: [who and when — open question]."
+msgstr "Відповідаємо на листи: [хто й коли — відкрите питання]."
+
+msgid "School readiness · half a year, 24–26 weeks"
+msgstr "Підготовка до школи · пів року, 24–26 тижнів"
+
+msgid "Subjects"
+msgstr "Предмети"
+
+msgid "Another programme"
+msgstr "Інша програма"
+
+msgid "Letters, sounds, syllables, first words"
+msgstr "Букви, звуки, склади, перші слова"
+
+msgid "Counting, numbers, shapes, comparing"
+msgstr "Лічба, цифри, форми, порівняння"
+
+msgid "Hand preparation, copybooks, graphic dictations"
+msgstr "Підготовка руки, прописи, графічні диктанти"
+
+msgid "Memory, attention, puzzles"
+msgstr "Памʼять, увага, головоломки"
+
+msgid "Nature, seasons, animals"
+msgstr "Природа, пори року, тварини"
+
+msgid "Emotions, communication, behaviour at school"
+msgstr "Емоції, спілкування, поведінка в школі"
+
+msgid "Hand coordination, rhythm, cross-body moves"
+msgstr "Координація рук, ритм, перехресні рухи"
+
+msgid "Drawing, modelling, appliqué, origami, music and rhythm, role play"
+msgstr "Малювання, ліплення, аплікація, орігамі, музика й ритм, театралізовані ігри"
