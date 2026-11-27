@@ -5,121 +5,124 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Скарбничка знань — сайт у розробці</title>
   <meta name="description" content="Скарбничка знань — онлайн-платформа підготовки до школи 5+ років. Сайт у розробці.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600&family=Rubik:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="design-system/assets/Logos/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="design-system/tokens.css">
+  <link rel="stylesheet" href="design-system/components/bundle.css">
+  <link rel="stylesheet" href="assets/site.css">
   <style>
-    :root {
-      --bg: #2b2b30;
-      --surface: #ffffff;
-      --text: #2b2a33;
-      --text-muted: #55536a;
-      --accent: #e8743b;
-      --accent-soft: #fde3d3;
-      --accent-ink: #9a3c10;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
+    .home {
       display: flex;
-      align-items: center;
       justify-content: center;
-      padding: 24px 16px;
-      background: var(--bg);
-      color: var(--text);
-      font-family: "Nunito", system-ui, sans-serif;
-      font-size: 18px;
-      line-height: 1.5;
+      padding-block: var(--space-8);
     }
 
-    main {
+    .intro {
       width: 100%;
-      max-width: 560px;
-      padding: 48px 32px;
+      max-width: var(--layout-form-max);
+      padding: var(--space-7) var(--space-6);
       text-align: center;
       background: var(--surface);
-      border-radius: 32px;
-      box-shadow: 0 12px 40px rgba(232, 116, 59, 0.15);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
     }
 
-    .logo {
-      width: 96px;
-      height: 96px;
-      margin: 0 auto 24px;
+    .intro__logo {
+      display: block;
+      width: var(--size-disc);
+      height: var(--size-disc);
+      margin: 0 auto var(--space-5);
     }
 
-    h1 {
-      margin: 0 0 8px;
-      font-family: "Rubik", system-ui, sans-serif;
-      font-weight: 700;
-      font-size: clamp(32px, 8vw, 44px);
-      line-height: 1.15;
-      color: var(--text);
+    .intro h1 {
+      margin: 0 0 var(--space-2);
+      font: var(--type-h1);
+      text-wrap: balance;
     }
 
     .tagline {
-      margin: 0 0 24px;
-      color: var(--text-muted);
-      font-size: clamp(17px, 4.5vw, 20px);
+      margin: 0 0 var(--space-5);
+      color: var(--ink-soft);
+      font: var(--type-body-lg);
     }
 
+    .tagline + .tagline { margin-top: calc(var(--space-5) * -1); }
+
     .description {
-      margin: 0 0 32px;
-      color: var(--text);
-      font-size: 17px;
+      margin: 0 0 var(--space-6);
+      font: var(--type-body);
+      font-size: var(--text-label);
     }
 
     .status {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: var(--space-2);
       margin: 0;
-      padding: 12px 24px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent-ink);
-      font-family: "Rubik", system-ui, sans-serif;
-      font-weight: 600;
-      font-size: 20px;
+      padding: var(--space-3) var(--space-5);
+      border-radius: var(--radius-full);
+      background: var(--brand-soft);
+      color: var(--brand);
+      font: var(--type-h4);
     }
 
-    .status svg { flex: none; }
+    .status svg { flex: none; width: var(--size-icon-sm); height: var(--size-icon-sm); }
 
-    @media (max-width: 400px) {
-      main { padding: 36px 20px; border-radius: 24px; }
+    @media (max-width: 599px) {
+      .home { padding-block: var(--space-6); }
+      .intro { padding: var(--space-6) var(--space-4); border-radius: var(--radius-lg); }
+      .intro h1 { font: var(--type-h1-m); }
     }
   </style>
 </head>
-<body>
-  <main>
-    <svg class="logo" viewBox="0 0 96 96" aria-hidden="true">
-      <circle cx="48" cy="48" r="48" fill="#fde3d3"/>
-      <rect x="22" y="40" width="52" height="32" rx="8" fill="#e8743b"/>
-      <path d="M26 40c0-12 10-20 22-20s22 8 22 20" fill="#f4a261"/>
-      <rect x="40" y="30" width="16" height="5" rx="2.5" fill="#9a3c10"/>
-      <circle cx="48" cy="56" r="6" fill="#ffd166"/>
-    </svg>
+<body class="sk-root">
+<div class="site">
+  <header class="head">
+    <div class="sk-container head__in">
+      <a class="head__logo" href="index.html"><img src="design-system/assets/Logos/logo-horizontal.svg" alt="Скарбничка знань"></a>
+      <nav aria-label="Головне меню">
+        <ul class="nav">
+          <li><a href="index.html" aria-current="page">Головна</a></li>
+          <li><a href="articles.html">Статті</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-    <h1>Скарбничка знань</h1>
-    <p class="tagline">9 предметів · програма на пів року</p>
-    <p class="tagline">онлайн-платформа підготовки до школи 5+ років</p>
+  <main class="site-main">
+    <div class="sk-container home">
+      <section class="intro">
+        <img class="intro__logo" src="design-system/assets/Logos/logo-mark.svg" alt="">
 
-    <p class="description">
-      Безкоштовна піврічна програма, за якою дитина 5–6 років разом із батьками займається вдома без педагога.
-      Читання, математика, письмо, логіка й пам'ять, навколишній світ, англійська мова, емоційний розвиток, нейроігри та творчість — у коротких уроках
-      з ігровими вправами й матеріалами для друку. Програмою дитину ведуть друзі-провідники — зайчик і черепаха,
-      а за кожен пройдений урок їй дістається нагорода.
-    </p>
+        <h1>Скарбничка знань</h1>
+        <p class="tagline">9 предметів · програма на пів року</p>
+        <p class="tagline">онлайн-платформа підготовки до школи 5+ років</p>
 
-    <p class="status">
-      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z" fill="currentColor"/>
-      </svg>
-      Сайт у розробці
-    </p>
+        <p class="description">
+          Безкоштовна піврічна програма, за якою дитина 5–6 років разом із батьками займається вдома без педагога.
+          Читання, математика, письмо, логіка й пам'ять, навколишній світ, англійська мова, емоційний розвиток, нейроігри та творчість — у коротких уроках
+          з ігровими вправами й матеріалами для друку. Програмою дитину ведуть друзі-провідники — зайчик і черепаха,
+          а за кожен пройдений урок їй дістається нагорода.
+        </p>
+
+        <p class="status">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z" fill="currentColor"/>
+          </svg>
+          Сайт у розробці
+        </p>
+      </section>
+    </div>
   </main>
+
+  <footer class="foot">
+    <div class="sk-container foot__in">
+      <div class="foot__mark"><img src="design-system/assets/Logos/logo-mark.svg" alt=""><span class="note">© 2026 Скарбничка знань</span></div>
+      <nav class="foot__links" aria-label="Розділи сайту">
+        <a href="index.html">Головна</a>
+        <a href="articles.html">Статті</a>
+      </nav>
+    </div>
+  </footer>
+</div>
 </body>
 </html>
