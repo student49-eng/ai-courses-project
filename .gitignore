@@ -1,4 +1,24 @@
-# Локальний WordPress: пароль, ключі й база — лише на цьому комп'ютері, не в git
-_local-wp/.admin-pass
-_local-wp/wordpress/wp-config.php
-_local-wp/wordpress/wp-content/database/.ht.sqlite
+# Локальний WordPress (PHP, ядро, база, пароль, ключі) — лише для цього комп'ютера
+_local-wp/
+
+# Внутрішні документи: ТЗ, хендофи, план, аудит, дослідження, контент-план
+*.docx
+handoff.md
+Хендоф*.md
+plan.md
+design-system/tz.md
+design-system/handoff.md
+design-system/audit.md
+research-report.md
+content-plan.md
+
+# Робочі макети (з посиланнями на приватні полотна claude.ai)
+mockups/
+
+# Чернетки статей: на сайт не потрапляють (див. build-articles.ps1)
+articles/test*.md
+articles/_*.md
+
+# Локальні інструменти розробки
+.claude/
+serve.ps1
