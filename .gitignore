@@ -1,0 +1,4 @@
+# Локальний WordPress: пароль, ключі й база — лише на цьому комп'ютері, не в git
+_local-wp/.admin-pass
+_local-wp/wordpress/wp-config.php
+_local-wp/wordpress/wp-content/database/.ht.sqlite
