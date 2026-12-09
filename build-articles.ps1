@@ -127,9 +127,16 @@ function Short([string]$s, [int]$max = 180) {
   return $cut.TrimEnd(',', ';', ':', ' ', '—') + '…'
 }
 
-function Page([string]$base, [string]$current, [string]$title, [string]$desc, [string]$main) {
+# $self — назва файлу цієї сторінки, $en — адреса англійської версії ('' — перекладу ще немає, EN неактивна)
+function Page([string]$base, [string]$current, [string]$title, [string]$desc, [string]$main, [string]$self, [string]$en = '') {
   $navHome = if ($current -eq 'home') { ' aria-current="page"' } else { '' }
   $navArt = if ($current -eq 'articles') { ' aria-current="page"' } else { '' }
+  $check = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+  $enOpt = if ($en) {
+    "<a class=""sk-lang__opt"" href=""$en"" hreflang=""en"" lang=""en"" aria-label=""English"">EN</a>"
+  } else {
+    '<button class="sk-lang__opt" type="button" disabled lang="en" aria-label="English" title="Англійської версії цієї сторінки ще немає">EN</button>'
+  }
   return @"
 <!doctype html>
 <html lang="uk">
@@ -148,12 +155,18 @@ function Page([string]$base, [string]$current, [string]$title, [string]$desc, [s
   <header class="head">
     <div class="sk-container head__in">
       <a class="head__logo" href="${base}index.html"><img src="${base}design-system/assets/Logos/logo-horizontal.svg" alt="Скарбничка знань"></a>
-      <nav aria-label="Головне меню">
-        <ul class="nav">
-          <li><a href="${base}index.html"$navHome>Головна</a></li>
-          <li><a href="${base}articles.html"$navArt>Статті</a></li>
-        </ul>
-      </nav>
+      <div class="head__right">
+        <nav aria-label="Головне меню">
+          <ul class="nav">
+            <li><a href="${base}index.html"$navHome>Головна</a></li>
+            <li><a href="${base}articles.html"$navArt>Статті</a></li>
+          </ul>
+        </nav>
+        <nav class="sk-lang" aria-label="Мова сайту">
+          <a class="sk-lang__opt" href="$self" hreflang="uk" lang="uk" aria-label="Українська" aria-current="true">${check}UA</a>
+          $enOpt
+        </nav>
+      </div>
     </div>
   </header>
 
@@ -196,7 +209,7 @@ foreach ($f in (Get-ChildItem $srcDir -Filter *.md | Where-Object { $_.Name -not
 $sub$($a.Body)      </article>
     </div>
 "@
-  $html = Page '../' 'articles' "$($a.Title) — Скарбничка знань" $desc $main
+  $html = Page '../' 'articles' "$($a.Title) — Скарбничка знань" $desc $main "$slug.html"
   [IO.File]::WriteAllText((Join-Path $srcDir "$slug.html"), $html, $utf8)
   $articles += [pscustomobject]@{ Slug = $slug; Title = $a.Title; Desc = $desc }
   Write-Host "articles/$slug.html"
@@ -225,5 +238,5 @@ $cards
       </ul>
     </div>
 "@
-[IO.File]::WriteAllText((Join-Path $root 'articles.html'), (Page '' 'articles' 'Статті — Скарбничка знань' 'Статті Скарбнички знань: історії та поради для занять із дитиною 5–6 років удома.' $listMain), $utf8)
+[IO.File]::WriteAllText((Join-Path $root 'articles.html'), (Page '' 'articles' 'Статті — Скарбничка знань' 'Статті Скарбнички знань: історії та поради для занять із дитиною 5–6 років удома.' $listMain 'articles.html' 'en/articles.html'), $utf8)
 Write-Host "articles.html ($($articles.Count) статей)"

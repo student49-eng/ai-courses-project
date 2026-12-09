@@ -51,6 +51,14 @@ a:focus-visible {
   display: block;
 }
 
+/* Меню й перемикач мови праворуч у шапці; на телефоні перемикач лишається видимим */
+.head__right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
 .nav {
   display: flex;
   gap: var(--touch-adult-gap);
