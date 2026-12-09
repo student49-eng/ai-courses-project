@@ -3,82 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Скарбничка знань — сайт у розробці</title>
-  <meta name="description" content="Скарбничка знань — онлайн-платформа підготовки до школи 5+ років. Сайт у розробці.">
+  <title>Скарбничка знань — безкоштовна підготовка до школи для дітей 5–6 років</title>
+  <meta name="description" content="Безкоштовна піврічна програма підготовки до школи для дітей 5–6 років: 9 предметів, нейроігри, заняття вдома разом із дорослим.">
   <link rel="icon" href="design-system/assets/Logos/logo-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="design-system/fonts/Nunito-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="design-system/tokens.css">
   <link rel="stylesheet" href="design-system/components/bundle.css">
   <link rel="stylesheet" href="assets/site.css">
-  <style>
-    .home {
-      display: flex;
-      justify-content: center;
-      padding-block: var(--space-8);
-    }
-
-    .intro {
-      width: 100%;
-      max-width: var(--layout-form-max);
-      padding: var(--space-7) var(--space-6);
-      text-align: center;
-      background: var(--surface);
-      border-radius: var(--radius-xl);
-      box-shadow: var(--shadow-card);
-    }
-
-    .intro__logo {
-      display: block;
-      width: var(--size-disc);
-      height: var(--size-disc);
-      margin: 0 auto var(--space-5);
-    }
-
-    .intro h1 {
-      margin: 0 0 var(--space-2);
-      font: var(--type-h1);
-      text-wrap: balance;
-    }
-
-    .tagline {
-      margin: 0 0 var(--space-5);
-      color: var(--ink-soft);
-      font: var(--type-body-lg);
-    }
-
-    .tagline + .tagline { margin-top: calc(var(--space-5) * -1); }
-
-    .description {
-      margin: 0 0 var(--space-6);
-      font: var(--type-body);
-      font-size: var(--text-label);
-    }
-
-    .status {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-2);
-      margin: 0;
-      padding: var(--space-3) var(--space-5);
-      border-radius: var(--radius-full);
-      background: var(--brand-soft);
-      color: var(--brand);
-      font: var(--type-h4);
-    }
-
-    .status svg { flex: none; width: var(--size-icon-sm); height: var(--size-icon-sm); }
-
-    @media (max-width: 599px) {
-      .home { padding-block: var(--space-6); }
-      .intro { padding: var(--space-6) var(--space-4); border-radius: var(--radius-lg); }
-      .intro h1 { font: var(--type-h1-m); }
-    }
-  </style>
 </head>
 <body class="sk-root">
+<a class="skip" href="#content">Перейти до змісту</a>
 <div class="site">
   <header class="head">
     <div class="sk-container head__in">
-      <a class="head__logo" href="index.html"><img src="design-system/assets/Logos/logo-horizontal.svg" alt="Скарбничка знань"></a>
+      <a class="head__logo" href="index.html" rel="home"><img src="design-system/assets/Logos/logo-horizontal.svg" alt="Скарбничка знань"></a>
       <nav aria-label="Головне меню">
         <ul class="nav">
           <li><a href="index.html" aria-current="page">Головна</a></li>
@@ -88,37 +26,129 @@
     </div>
   </header>
 
-  <main class="site-main">
-    <div class="sk-container home">
-      <section class="intro">
-        <img class="intro__logo" src="design-system/assets/Logos/logo-mark.svg" alt="">
+  <main id="content" class="site-main" tabindex="-1">
 
-        <h1>Скарбничка знань</h1>
-        <p class="tagline">9 предметів · програма на пів року</p>
-        <p class="tagline">онлайн-платформа підготовки до школи 5+ років</p>
+    <!-- 1. Перший екран -->
+    <section class="sec">
+      <div class="sk-container hero">
+        <div class="hero__text">
+          <p class="eyebrow">Підготовка до школи · 5–6 років</p>
+          <h1 class="hero__title">Скарбничка знань</h1>
+          <p class="lead sk-measure">Піврічна програма для занять удома. Дитина разом із вами вирушає за скарбами знань — їх допомагають знайти зайчик і черепаха.</p>
+          <a class="sk-btn sk-btn--lg hero__cta" href="#ages">Почати безкоштовно</a>
+          <p class="note">Без оплати й прихованих платежів.</p>
+        </div>
+        <div class="heroes">
+          <svg viewBox="0 0 160 160" role="img" aria-label="Зайчик і черепаха вітають дитину на березі моря"><defs><radialGradient id="hero-bunny" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".65" stop-color="#F1E8DB"/><stop offset="1" stop-color="#DCCFBD"/></radialGradient></defs><ellipse cx="80" cy="153" rx="42" ry="6" fill="#1E2B38" opacity=".12"/><g transform="rotate(-9 58 52)"><ellipse cx="58" cy="40" rx="14" ry="34" fill="url(#hero-bunny)"/><ellipse cx="58" cy="44" rx="6.5" ry="22" fill="#F6B8C4"/></g><g transform="rotate(9 102 52)"><ellipse cx="102" cy="40" rx="14" ry="34" fill="url(#hero-bunny)"/><ellipse cx="102" cy="44" rx="6.5" ry="22" fill="#F6B8C4"/></g><ellipse cx="80" cy="120" rx="36" ry="32" fill="url(#hero-bunny)"/><g transform="translate(50 112) rotate(8)"><ellipse cx="0" cy="18" rx="9.5" ry="22" fill="url(#hero-bunny)"/></g><g transform="translate(110 112) rotate(-150)"><ellipse cx="0" cy="18" rx="9.5" ry="22" fill="url(#hero-bunny)"/></g><circle cx="80" cy="82" r="34" fill="url(#hero-bunny)"/><circle cx="68" cy="80" r="4.6" fill="#1E2B38"/><circle cx="92" cy="80" r="4.6" fill="#1E2B38"/><circle cx="69.6" cy="78.4" r="1.4" fill="#fff"/><circle cx="93.6" cy="78.4" r="1.4" fill="#fff"/><ellipse cx="80" cy="90" rx="5" ry="3.6" fill="#E98FA2"/><path d="M73 96Q80 102 87 96" stroke="#1E2B38" stroke-width="2.6" stroke-linecap="round" fill="none"/><circle cx="58" cy="92" r="6" fill="#F6B8C4" opacity=".7"/><circle cx="102" cy="92" r="6" fill="#F6B8C4" opacity=".7"/></svg>
+          <svg viewBox="0 0 160 160" aria-hidden="true" focusable="false"><defs><radialGradient id="hero-shell" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#58C081"/><stop offset=".7" stop-color="#2E9B5A"/><stop offset="1" stop-color="#1F7242"/></radialGradient><radialGradient id="hero-skin" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#D4EC9C"/><stop offset="1" stop-color="#A5C960"/></radialGradient></defs><ellipse cx="80" cy="150" rx="52" ry="6" fill="#1E2B38" opacity=".12"/><ellipse cx="42" cy="136" rx="13" ry="10" fill="url(#hero-skin)"/><ellipse cx="116" cy="136" rx="13" ry="10" fill="url(#hero-skin)"/><ellipse cx="34" cy="124" rx="12" ry="9" fill="url(#hero-skin)"/><circle cx="126" cy="92" r="24" fill="url(#hero-skin)"/><circle cx="133" cy="88" r="4" fill="#1E2B38"/><circle cx="134.3" cy="86.6" r="1.3" fill="#fff"/><path d="M127 99Q133 104 139 99" stroke="#1E2B38" stroke-width="2.4" stroke-linecap="round" fill="none"/><circle cx="121" cy="99" r="4.5" fill="#F6B8C4" opacity=".7"/><path d="M26 128C26 82 52 56 80 56S134 82 134 128Z" fill="url(#hero-shell)"/><path d="M80 62V128M52 128C52 100 62 80 80 74M108 128C108 100 98 80 80 74" stroke="#7BD79B" stroke-width="3" stroke-linecap="round" fill="none" opacity=".55"/></svg>
+        </div>
+      </div>
+    </section>
 
-        <p class="description">
-          Безкоштовна піврічна програма, за якою дитина 5–6 років разом із батьками займається вдома без педагога.
-          Читання, математика, письмо, логіка й пам'ять, навколишній світ, англійська мова, емоційний розвиток, нейроігри та творчість — у коротких уроках
-          з ігровими вправами й матеріалами для друку. Програмою дитину ведуть друзі-провідники — зайчик і черепаха,
-          а за кожен пройдений урок їй дістається нагорода.
-        </p>
+    <!-- 2. Коротко про програму -->
+    <section class="sec sec--alt" aria-labelledby="about">
+      <div class="sk-container">
+        <h2 class="sec__title" id="about">Коротко про програму</h2>
+        <ul class="facts">
+          <li class="fact">
+            <h3>9 предметів</h3>
+            <p>Читання, математика, письмо, логіка, навколишній світ, англійська, емоції, нейроігри й творчість.</p>
+          </li>
+          <li class="fact">
+            <h3>Нейроігри</h3>
+            <p>Вправи на координацію рук, ритм і перехресні рухи з покроковим показом.</p>
+          </li>
+          <li class="fact">
+            <h3>Удома з дорослим</h3>
+            <p>Без педагога й розкладу: ви читаєте інструкції, дитина виконує завдання.</p>
+          </li>
+        </ul>
+        <h3 class="sk-vh">Предмети програми</h3>
+        <ul class="chips">
+          <li class="sk-chip sk-subj-read"><img class="sk-chip__icon" src="design-system/assets/Icons/subject-read.svg" alt="">Читання</li>
+          <li class="sk-chip sk-subj-math"><img class="sk-chip__icon" src="design-system/assets/Icons/subject-math.svg" alt="">Математика</li>
+          <li class="sk-chip sk-subj-write"><img class="sk-chip__icon" src="design-system/assets/Icons/subject-write.svg" alt="">Письмо</li>
+          <li class="sk-chip sk-subj-logic"><img class="sk-chip__icon" src="design-system/assets/Icons/subject-logic.svg" alt="">Логіка та мислення</li>
+          <li class="sk-chip sk-subj-world"><img class="sk-chip__icon" src="design-system/assets/Icons/subject-world.svg" alt="">Навколишній світ</li>
+          <li class="sk-chip sk-subj-eng"><img class="sk-chip__icon" src="design-system/assets/Icons/subject-eng.svg" alt="">Англійська мова</li>
+          <li class="sk-chip sk-subj-emo"><img class="sk-chip__icon" src="design-system/assets/Icons/subject-emo.svg" alt="">Емоційний розвиток</li>
+          <li class="sk-chip sk-subj-neuro"><img class="sk-chip__icon" src="design-system/assets/Icons/subject-neuro.svg" alt="">Нейроігри</li>
+          <li class="sk-chip sk-subj-creat"><img class="sk-chip__icon" src="design-system/assets/Icons/subject-creat.svg" alt="">Творчість</li>
+        </ul>
+      </div>
+    </section>
 
-        <p class="status">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z" fill="currentColor"/>
-          </svg>
-          Сайт у розробці
-        </p>
-      </section>
-    </div>
+    <!-- 3. Вибір віку -->
+    <section class="sec" aria-labelledby="ages">
+      <div class="sk-container">
+        <h2 class="sec__title" id="ages" tabindex="-1">Оберіть вік</h2>
+        <div class="ages">
+          <a class="sk-age" href="program-5.html">
+            <span class="sk-age__title">5 років</span>
+            <span class="sk-age__text">Програма на пів року: 24–26 тижнів.</span>
+            <span class="sk-age__go">Детальніше<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <a class="sk-age" href="program-6.html">
+            <span class="sk-age__title">6 років</span>
+            <span class="sk-age__text">Програма на пів року: 24–26 тижнів.</span>
+            <span class="sk-age__go">Детальніше<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Безкоштовно -->
+    <section class="sec sec--alt" aria-labelledby="free">
+      <div class="sk-container">
+        <div class="free sk-measure">
+          <h2 id="free">Безкоштовно</h2>
+          <p class="lead">Навчання повністю безкоштовне: без цін, оплати й прихованих платежів. Реєстрація потрібна лише для того, щоб зберігати прогрес і нагороди дитини.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Питання й відповіді -->
+    <section class="sec" aria-labelledby="faq">
+      <div class="sk-container">
+        <h2 class="sec__title" id="faq">Питання й відповіді</h2>
+        <div class="sk-faq faq">
+          <details class="sk-faq__item" open>
+            <summary class="sk-faq__q"><span>Це справді безкоштовно?</span><span class="sk-faq__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <p class="sk-faq__a">Так. Навчання повністю безкоштовне, без прихованих платежів. Після реєстрації всі опубліковані уроки доступні без обмежень.</p>
+          </details>
+          <details class="sk-faq__item">
+            <summary class="sk-faq__q"><span>Для якого віку програма?</span><span class="sk-faq__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <p class="sk-faq__a">Є дві програми: для дітей 5 і 6 років. Кожна розрахована на пів року, орієнтовно 24–26 тижнів.</p>
+          </details>
+          <details class="sk-faq__item">
+            <summary class="sk-faq__q"><span>Чи потрібен педагог?</span><span class="sk-faq__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <p class="sk-faq__a">Ні. Дитина займається вдома разом із дорослим: ви читаєте інструкції, а дитина виконує завдання й грає з героями.</p>
+          </details>
+          <details class="sk-faq__item">
+            <summary class="sk-faq__q"><span>Навіщо реєстрація?</span><span class="sk-faq__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <p class="sk-faq__a">Щоб зберігати прогрес і нагороди дитини: пройдені уроки й зібрані скарби не загубляться.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Контакти -->
+    <section class="sec sec--alt" aria-labelledby="contacts">
+      <div class="sk-container contacts">
+        <h2 id="contacts">Контакти</h2>
+        <p class="lead">[електронна пошта]</p>
+        <p class="note">Відповідаємо на листи: [хто й коли — відкрите питання].</p>
+      </div>
+    </section>
+
   </main>
 
   <footer class="foot">
     <div class="sk-container foot__in">
       <div class="foot__mark"><img src="design-system/assets/Logos/logo-mark.svg" alt=""><span class="note">© 2026 Скарбничка знань</span></div>
       <nav class="foot__links" aria-label="Розділи сайту">
-        <a href="index.html">Головна</a>
+        <a href="program-5.html">Програма для 5 років</a>
+        <a href="program-6.html">Програма для 6 років</a>
         <a href="articles.html">Статті</a>
       </nav>
     </div>

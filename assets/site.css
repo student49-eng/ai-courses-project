@@ -245,3 +245,183 @@ a:focus-visible {
   .article-list { grid-template-columns: 1fr; padding-bottom: var(--space-7); }
   .article-wrap { padding-bottom: var(--space-7); }
 }
+
+/* Перехід до змісту (видно лише з клавіатури) */
+.skip {
+  position: absolute;
+  left: var(--space-4);
+  top: calc(var(--size-btn-lg) * -2);
+  z-index: 10;
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface);
+  color: var(--brand);
+  font: var(--type-label);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-card);
+}
+
+.skip:focus { top: var(--space-4); }
+
+.site-main:focus { outline: none; }
+
+/* Головна: секції лендингу */
+.sec { padding-block: var(--space-9); }
+.sec--alt { background: var(--surface); }
+
+.sec__title,
+.sec h2 {
+  margin: 0 0 var(--space-6);
+  font: var(--type-h2);
+  text-wrap: balance;
+}
+
+.sec h2:focus { outline: none; }
+
+.lead { margin: 0; font: var(--type-body-lg); }
+
+/* 1. Перший екран: 7 + 5 колонок */
+.hero {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: var(--space-7);
+  align-items: center;
+}
+
+.hero__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  align-items: flex-start;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--brand);
+  font: var(--type-label);
+}
+
+.hero__title {
+  margin: 0;
+  font: var(--type-display);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.heroes {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: var(--space-2);
+  aspect-ratio: 4 / 3;
+  padding: var(--space-6) var(--space-4) var(--space-4);
+  background: var(--map-sea);
+  border-radius: var(--radius-xl);
+}
+
+.heroes svg { width: 46%; height: auto; }
+
+/* 2. Коротко про програму */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin: 0 0 var(--space-6);
+  padding: 0;
+  list-style: none;
+}
+
+.fact {
+  padding: var(--space-5);
+  background: var(--bg);
+  border: var(--stroke-2) solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+.fact h3 { margin: 0 0 var(--space-2); font: var(--type-h3); }
+.fact p { margin: 0; }
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 3. Вибір віку: 2 / 2 / 1 */
+.ages {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+  max-width: calc(var(--layout-max) * 2 / 3);
+}
+
+/* 4. Безкоштовно, 6. Контакти */
+.free,
+.contacts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  align-items: flex-start;
+}
+
+.free h2,
+.contacts h2 { margin: 0; }
+
+/* 5. Питання й відповіді */
+.faq { max-width: calc(var(--layout-max) * 2 / 3); }
+.faq .sk-faq__a { margin-top: 0; }
+
+@media (max-width: 1023px) {
+  .sec { padding-block: var(--space-8); }
+  .hero { gap: var(--space-6); }
+  .facts { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 599px) {
+  .sec { padding-block: var(--space-7); }
+  .sec__title, .sec h2 { font: var(--type-h2-m); }
+  .hero { grid-template-columns: 1fr; gap: var(--space-5); }
+  .hero__title { font: var(--type-display-m); }
+  .hero__cta { width: 100%; }
+  .fact h3 { font: var(--type-h3-m); }
+  .ages { grid-template-columns: 1fr; }
+}
+
+/* Сторінки програм */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* Плитки предметів тут не посилання: без підйому й тіні, щоб не виглядали клікабельними */
+.tiles .sk-tile,
+.tiles .sk-tile:hover { transform: none; box-shadow: none; }
+.tiles .sk-tile__body { display: flex; flex-direction: column; gap: var(--space-1); }
+
+.ages--one { grid-template-columns: minmax(0, 1fr); max-width: calc(var(--layout-max) / 3); }
+.sk-btn[aria-disabled="true"] { cursor: not-allowed; }
+
+@media (max-width: 1023px) {
+  .ages--one { max-width: calc(var(--layout-max) / 2); }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 599px) {
+  .ages--one { max-width: none; }
+  .tiles { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Сторінки програм: перелік умінь */
+.skills {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding-left: var(--space-5);
+}
+.skills li::marker { color: var(--brand); font-weight: 800; }
