@@ -1,0 +1,409 @@
+/* Скарбничка знань: сторінки уроків і списку уроків.
+   Шаблон — макет «Сторінка уроку» (key-screens 30.10.2026). Лише токени з design-system/tokens.css. */
+
+.lesson {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding-block: var(--space-6) var(--space-8);
+}
+.lesson .back { align-self: flex-start; margin: 0; }
+
+.lx-title {
+  margin: 0;
+  font: var(--type-child-title);
+  text-wrap: balance;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+.lx-title:focus { outline: none; }
+
+.lx-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  align-items: flex-start;
+}
+.lx-adult { max-width: var(--layout-text-max); }
+.lx-adult__who { font-weight: 800; color: var(--brand); }
+
+/* Поле вправи */
+.task {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-6);
+  background: var(--surface);
+  border: var(--stroke-2) solid var(--line);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+}
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+  justify-content: center;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  align-items: center;
+  justify-content: space-between;
+}
+.lx-actions__extra { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+.lx-fb:empty { display: none; }
+.lx-center { display: flex; justify-content: center; }
+
+/* Плитки відповіді: кнопки з виглядом sk-choice */
+.lx-choice {
+  appearance: none;
+  font: inherit;
+  color: var(--ink);
+}
+.lx-choice > svg { width: var(--size-icon-tile); height: var(--size-icon-tile); }
+.lx-choice.lx-used { visibility: hidden; }
+.lx-glyph {
+  display: block;
+  font: var(--type-child-number);
+  font-feature-settings: "ss01";
+  color: var(--ink);
+}
+.lx-glyph--word { font: var(--type-child-label); font-family: var(--font-body); font-weight: 800; }
+.lx-mini {
+  display: grid;
+  grid-template-columns: repeat(2, var(--size-guide));
+  gap: var(--space-1);
+  justify-content: center;
+}
+.lx-mini svg { width: var(--size-guide); height: var(--size-guide); }
+
+/* Сцена над варіантами */
+.lx-scene {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-5);
+  background: var(--subj-soft, var(--map-sea));
+  border-radius: var(--radius-lg);
+}
+.lx-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+.lx-art { display: inline-grid; place-items: center; }
+.lx-art svg { width: 100%; height: 100%; }
+.lx-art--xs { width: var(--size-badge); height: var(--size-badge); }
+.lx-art--sm { width: var(--size-guide); height: var(--size-guide); }
+.lx-art--lg { width: var(--size-disc); height: var(--size-disc); }
+.lx-slot {
+  display: inline-grid;
+  place-items: center;
+  min-width: var(--size-guide);
+  min-height: var(--size-guide);
+  padding: 0 var(--space-2);
+  border: var(--stroke-3) dashed var(--subj, var(--brand));
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--subj-deep, var(--brand));
+  font: 800 var(--text-child-title)/1 var(--font-body);
+  list-style: none;
+}
+.lx-slot--lg { min-width: var(--size-disc); min-height: var(--size-disc); }
+.lx-slot.is-filled { border-style: solid; border-color: var(--success); background: var(--success-soft); }
+.lx-slot .lx-glyph { font: 800 var(--text-child-title)/1 var(--font-body); }
+.lx-slots {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+}
+
+.lx-compare { align-items: center; gap: var(--space-4); flex-wrap: wrap; }
+.lx-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-1);
+  max-width: calc(var(--size-guide) * 3 + var(--space-1) * 2 + var(--space-3) * 2);
+  padding: var(--space-3);
+  background: var(--surface);
+  border-radius: var(--radius-md);
+}
+.lx-op { font: var(--type-child-label); font-family: var(--font-body); font-weight: 800; color: var(--subj-deep, var(--ink)); }
+
+/* Будиночок числа */
+.lx-house { display: flex; flex-direction: column; align-items: center; }
+.lx-house__roof {
+  display: grid;
+  place-items: center;
+  width: calc(var(--size-node) + var(--space-5));
+  height: var(--size-disc);
+  padding-top: var(--space-5);
+  background: var(--subj, var(--brand));
+  color: var(--on-subj);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  font: 800 var(--text-child-title)/1 var(--font-body);
+}
+.lx-house__floor {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: var(--size-node);
+  background: var(--surface);
+  border: var(--stroke-4) solid var(--subj, var(--brand));
+  border-top: 0;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+}
+.lx-house__cell {
+  display: grid;
+  place-items: center;
+  min-height: var(--size-disc);
+  font: 800 var(--text-child-title)/1 var(--font-body);
+}
+.lx-house__cell + .lx-house__cell { border-left: var(--stroke-4) solid var(--subj, var(--brand)); }
+.lx-house__cell--q { color: var(--subj-deep, var(--brand)); background: var(--subj-soft, var(--brand-soft)); border-radius: 0 0 var(--radius-md) 0; }
+
+.lx-ask { margin: 0; text-align: center; font: var(--type-child-text); }
+.lx-count, .lx-sort-hint, .lx-tip, .lx-wait { text-align: center; }
+.lx-wait { color: var(--ink-soft); }
+
+/* Сортування */
+.lx-bins {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(calc(var(--size-node) + var(--space-5)), 1fr));
+  gap: var(--space-5);
+}
+.lx-bin {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-height: calc(var(--touch-child-drag) + var(--space-6));
+  padding: var(--space-4);
+  font: inherit;
+  color: var(--ink);
+  background: var(--subj-soft, var(--map-sea));
+  border: var(--stroke-4) dashed var(--subj, var(--brand));
+  border-radius: var(--radius-xl);
+  cursor: pointer;
+  text-align: left;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.lx-bin:hover { transform: translateY(calc(var(--lift-1) * -1)); box-shadow: var(--shadow-card-hover); }
+.lx-bin:focus-visible { outline: var(--stroke-3) solid var(--focus); outline-offset: var(--focus-offset); }
+.lx-bin__head { display: flex; align-items: center; gap: var(--space-3); }
+.lx-bin__icon { width: var(--size-guide); height: var(--size-guide); flex: none; }
+.lx-bin__icon svg { width: 100%; height: 100%; }
+.lx-bin__label { font: var(--type-child-label); color: var(--subj-deep, var(--ink)); hyphens: auto; overflow-wrap: break-word; }
+.lx-bin__items { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+/* Обведення */
+.lx-trace {
+  background: var(--subj-soft, var(--map-sea));
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+}
+.lx-trace__svg {
+  display: block;
+  width: 100%;
+  max-width: calc(var(--size-node) * 3);
+  margin-inline: auto;
+  aspect-ratio: 3 / 2;
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  touch-action: none;
+  cursor: crosshair;
+}
+.lx-trace__guide { fill: none; stroke: var(--locked-line); stroke-width: var(--stroke-4); stroke-dasharray: 2 12; stroke-linecap: round; stroke-linejoin: round; }
+.lx-trace__start { stroke: var(--subj, var(--brand)); stroke-width: var(--space-4); stroke-linecap: round; }
+.lx-trace__line { fill: none; stroke: var(--subj, var(--brand)); stroke-width: var(--stroke-8); stroke-linecap: round; stroke-linejoin: round; }
+
+/* Графічний диктант */
+.lx-grid-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+.lx-dict {
+  margin: 0;
+  padding: var(--space-4) var(--space-4) var(--space-4) var(--space-7);
+  background: var(--subj-soft, var(--map-sea));
+  border-radius: var(--radius-lg);
+  font: var(--type-body-lg);
+}
+.lx-dict li { padding-block: var(--space-1); }
+.lx-dict li::marker { font-weight: 800; color: var(--subj-deep, var(--brand)); }
+.lx-dict li.is-current { font-weight: 800; color: var(--subj-deep, var(--ink)); }
+.lx-dict li.is-done { color: var(--success-ink); }
+.lx-dict li.is-done::after { content: " ✓"; }
+.lx-grid {
+  display: block;
+  width: 100%;
+  max-width: calc(var(--size-node) * 3);
+  margin-inline: auto;
+  background: var(--surface);
+}
+.lx-grid__lines path { stroke: var(--subj-soft, var(--line)); stroke-width: var(--stroke-2); }
+.lx-grid__lines { stroke: var(--line); }
+.lx-grid__path { fill: none; stroke: var(--subj, var(--brand)); stroke-width: var(--stroke-6); stroke-linecap: round; stroke-linejoin: round; }
+.lx-grid__start { fill: var(--subj-deep, var(--brand)); }
+.lx-grid__pen { fill: var(--cta); stroke: var(--cta-edge); stroke-width: var(--stroke-3); }
+.lx-arrows {
+  display: grid;
+  grid-template-columns: repeat(3, var(--touch-child-min));
+  grid-template-areas: ". u ." "l . r" ". d .";
+  gap: var(--space-2);
+  justify-content: center;
+}
+.lx-arrow { padding: 0; }
+.lx-arrow svg { width: var(--size-icon-md); height: var(--size-icon-md); }
+.lx-arrow--u { grid-area: u; }
+.lx-arrow--l { grid-area: l; }
+.lx-arrow--l svg { transform: rotate(-90deg); }
+.lx-arrow--r { grid-area: r; }
+.lx-arrow--r svg { transform: rotate(90deg); }
+.lx-arrow--d { grid-area: d; }
+.lx-arrow--d svg { transform: rotate(180deg); }
+
+/* Вступ до уроку */
+.lx-intro {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: var(--space-7);
+  align-items: start;
+}
+.lx-intro__stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  background: var(--map-sea);
+  border-radius: var(--radius-xl);
+}
+.lx-intro__heroes { display: flex; justify-content: center; align-items: flex-end; }
+.lx-intro__heroes > span { width: 46%; }
+.lx-intro__heroes svg { width: 100%; height: auto; display: block; }
+.lx-bubble {
+  position: relative;
+  margin: 0;
+  padding: var(--space-4) var(--space-5);
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+  text-wrap: balance;
+}
+.lx-bubble::after {
+  content: "";
+  position: absolute;
+  left: 28%;
+  bottom: calc(var(--space-3) * -1);
+  border: var(--space-3) solid transparent;
+  border-top-color: var(--surface);
+  border-bottom: 0;
+}
+.lx-intro__text { display: flex; flex-direction: column; gap: var(--space-4); align-items: flex-start; }
+.lx-intro__text .eyebrow { margin: 0; font: var(--type-label); color: var(--brand); }
+.lx-plan__title { margin: var(--space-2) 0 0; font: var(--type-h4); }
+.lx-plan { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; counter-reset: plan; }
+
+/* Нагорода */
+.lx-reward { display: flex; flex-direction: column; gap: var(--space-5); align-items: flex-start; }
+.lx-reward__stage {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: calc(var(--size-node) * 4);
+  padding: var(--space-6) var(--space-5) var(--space-4);
+  background: var(--map-sand);
+  border-radius: var(--radius-xl);
+}
+.lx-reward__chest { width: var(--size-node); }
+.lx-reward__prize { width: var(--size-disc-current); align-self: center; }
+.lx-reward__hero { width: var(--size-node); }
+.lx-reward__stage svg { width: 100%; height: auto; display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  .lx-reward__prize { animation: lx-pop .6s ease-out 1 both; }
+  @keyframes lx-pop { 0% { transform: scale(.4) translateY(var(--space-6)); opacity: 0; } 70% { transform: scale(1.08); opacity: 1; } 100% { transform: none; } }
+}
+.lx-home {
+  max-width: var(--layout-text-max);
+  padding: var(--space-5);
+  background: var(--surface);
+  border: var(--stroke-2) solid var(--line);
+  border-radius: var(--radius-lg);
+}
+.lx-home__title { margin: 0 0 var(--space-2); font: var(--type-h4); }
+.lx-home p { margin: 0; }
+
+/* Список уроків */
+.lx-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+  margin-bottom: var(--space-7);
+}
+.lx-chest {
+  padding: var(--space-5);
+  background: var(--surface);
+  border: var(--stroke-2) solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+.lx-chest__title { margin: 0 0 var(--space-3); font: var(--type-h4); }
+.lx-chest__list { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.lx-chest__item {
+  display: grid;
+  place-items: center;
+  width: var(--size-guide);
+  height: var(--size-guide);
+  border-radius: var(--radius-full);
+  background: var(--map-sand);
+}
+.lx-chest__item .lx-art { width: var(--size-btn-lg); height: var(--size-btn-lg); }
+.lx-chest__item.is-empty { background: var(--locked-bg); border: var(--stroke-3) dashed var(--locked-line); }
+.lx-week { margin-bottom: var(--space-7); }
+.lx-week__title { margin: 0 0 var(--space-3); font: var(--type-h3); text-wrap: balance; }
+.lx-week__about { margin: 0 0 var(--space-5); color: var(--ink-soft); }
+.lx-list { display: flex; flex-direction: column; gap: var(--space-4); margin: 0; padding: 0; list-style: none; max-width: calc(var(--layout-max) * 2 / 3); }
+.lx-list .sk-lesson { text-decoration: none; }
+.lx-hint { max-width: calc(var(--layout-max) * 2 / 3); }
+.lx-hint:empty { display: none; }
+.lx-howto { margin-bottom: var(--space-7); }
+
+@container (max-width: 560px) {
+  .lx-grid-wrap { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 1023px) {
+  .lx-intro { grid-template-columns: 1fr; gap: var(--space-5); }
+  .lx-top { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 599px) {
+  .lesson { gap: var(--space-5); padding-block: var(--space-5) var(--space-7); }
+  .task { padding: var(--space-4); gap: var(--space-4); }
+  .choices { gap: var(--space-4); }
+  .actions { flex-direction: column; align-items: stretch; }
+  .lx-actions__extra { flex-direction: column; }
+  .lx-actions__extra:empty { display: none; }
+  .lx-reward__chest, .lx-reward__hero { width: var(--size-disc-current); }
+  .lx-reward__prize { width: var(--size-disc); }
+  .lx-scene { padding: var(--space-4); }
+  /* Порівняння лишається в один ряд: «ліворуч — знак — праворуч» */
+  .lx-compare { flex-wrap: nowrap; gap: var(--space-2); }
+  .lx-compare .lx-art--sm { width: var(--size-badge); height: var(--size-badge); }
+  .lx-compare .lx-group { max-width: calc(var(--size-badge) * 2 + var(--space-1) + var(--space-3) * 2); }
+  .lx-compare .lx-slot { min-width: var(--size-badge); min-height: var(--size-guide); }
+  .lx-compare .lx-op { font: var(--type-child-text); font-weight: 800; }
+}
