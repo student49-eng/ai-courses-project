@@ -425,3 +425,101 @@ a:focus-visible {
   padding-left: var(--space-5);
 }
 .skills li::marker { color: var(--brand); font-weight: 800; }
+
+/* Сторінки програм: як проходить заняття */
+.sub-h { margin: var(--space-7) 0 var(--space-4); font: var(--type-h3); }
+
+.flow {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: flow;
+}
+.flow--6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.flow li {
+  counter-increment: flow;
+  padding: var(--space-4);
+  background: var(--bg);
+  border: var(--stroke-2) solid var(--line);
+  border-radius: var(--radius-lg);
+}
+.flow li::before {
+  content: counter(flow);
+  display: grid;
+  place-items: center;
+  width: var(--size-step-num);
+  height: var(--size-step-num);
+  margin-bottom: var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--brand);
+  color: var(--surface);
+  font-weight: 800;
+}
+.flow b { display: block; font: var(--type-label); }
+.flow span { display: block; color: var(--ink-soft); font: var(--type-caption); font-size: var(--text-body); }
+.flow p { margin: var(--space-2) 0 0; font: var(--type-body); }
+
+/* Сторінки програм: приклад тижня */
+.week {
+  width: 100%;
+  max-width: var(--layout-text-max);
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--bg);
+  border: var(--stroke-2) solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.week th,
+.week td { padding: var(--space-3) var(--space-4); text-align: left; border-bottom: var(--stroke-1) solid var(--line); }
+.week tr:last-child td { border-bottom: 0; }
+.week th { background: var(--brand-soft); font: var(--type-label); }
+
+/* Сторінки програм: детальніше про предмети */
+.subj-more { margin-top: var(--space-7); max-width: calc(var(--layout-max) * 2 / 3); }
+.subj-more ul { margin: 0; padding: 0 0 var(--space-5) var(--space-5); }
+.subj-more li { margin-bottom: var(--space-1); }
+.subj-more li::marker { color: var(--brand); }
+.subj-more .no { margin: 0 0 var(--space-5); padding: var(--space-3) var(--space-4); background: var(--brand-soft); border-radius: var(--radius-md); }
+
+/* Сторінки програм: мапа островів */
+.plan-lead { margin-bottom: var(--space-6); }
+.islands {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.island { padding: var(--space-5); background: var(--bg); border: var(--stroke-2) solid var(--line); border-radius: var(--radius-xl); }
+.island--final { background: var(--brand-soft); border-color: var(--brand); }
+.island__when { margin: 0; color: var(--ink-soft); font: var(--type-caption); font-size: var(--text-body); }
+.island h3 { margin: var(--space-1) 0 var(--space-3); font: var(--type-h3); }
+.island dl { display: grid; gap: var(--space-2); margin: 0; }
+.island dt { color: var(--brand); font: var(--type-label); }
+.island dd { margin: 0; }
+
+/* Сторінки програм: порада дорослому */
+.tips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+  max-width: calc(var(--layout-max) * 2 / 3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tips li { padding: var(--space-5); background: var(--bg); border-left: var(--stroke-6) solid var(--brand); border-radius: var(--radius-md); }
+
+@media (max-width: 1023px) {
+  .flow, .flow--6, .islands { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 599px) {
+  .flow, .flow--6, .islands, .tips { grid-template-columns: minmax(0, 1fr); }
+  .island h3 { font: var(--type-h3-m); }
+}
