@@ -86,6 +86,9 @@ body.ws-body {
   border-radius: var(--radius-lg);
 }
 .ws-box > svg { width: 100%; height: 100%; }
+.ws-box--word { width: auto; min-width: calc(var(--size-choice) * .7); height: calc(var(--size-choice) * .6); padding-inline: var(--space-4); }
+.ws-box--word .ws-glyph { font: var(--type-child-text); font-weight: 800; white-space: nowrap; }
+.ws-line--long { width: 70%; }
 .ws-glyph { font: var(--type-child-number); font-feature-settings: "ss01"; }
 .ws-mini { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-1); width: 100%; }
 .ws-mini svg { width: 100%; height: auto; }
@@ -95,7 +98,7 @@ body.ws-body {
 .ws-art { display: inline-grid; width: var(--size-guide); height: var(--size-guide); }
 .ws-art svg { width: 100%; height: 100%; }
 .ws-art--lg { width: var(--size-disc-current); height: var(--size-disc-current); }
-.ws-art--ghost { opacity: .35; width: var(--size-node); height: var(--size-node); }
+.ws-art--ghost { opacity: .35; width: 78%; height: 78%; }
 .ws-group { display: grid; grid-template-columns: repeat(3, var(--size-badge)); gap: var(--space-1); padding: var(--space-2); background: var(--surface); border-radius: var(--radius-sm); }
 .ws-group svg { width: var(--size-badge); height: var(--size-badge); }
 .ws-op { font: 800 var(--text-child-title)/1 var(--font-body); }
@@ -150,6 +153,11 @@ body.ws-body {
 
 .ws-task--offline { border-style: dashed; border-color: var(--line); }
 .ws-offline { margin: 0; padding-left: var(--space-5); display: flex; flex-direction: column; gap: var(--space-2); }
-.ws-treasure { flex-direction: row; align-items: center; justify-content: space-between; border-color: var(--cta); }
-.ws-treasure__box { display: grid; place-items: center; width: calc(var(--size-node) + var(--space-5)); height: calc(var(--size-node) + var(--space-5)); border: var(--stroke-3) dashed var(--cta-edge); border-radius: var(--radius-xl); }
-.ws-foot { font: var(--type-caption); color: var(--ink-soft); text-align: center; }
+.ws-close { display: grid; grid-template-columns: 1fr auto; column-gap: var(--space-5); row-gap: var(--space-3); align-items: start; }
+.ws-close__main { display: flex; flex-direction: column; gap: var(--space-3); }
+.ws-treasure { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); max-width: calc(var(--size-choice) + var(--space-6)); text-align: center; }
+.ws-treasure__box { display: grid; place-items: center; flex: none; width: var(--size-choice); height: var(--size-choice); border: var(--stroke-3) dashed var(--cta-edge); border-radius: var(--radius-xl); }
+.ws-treasure__do { margin: 0; font: var(--type-caption); color: var(--ink-soft); }
+.ws-foot { grid-column: 1 / -1; font: var(--type-caption); color: var(--ink-soft); text-align: center; }
+/* Друк: трохи щільніше, щоб урок здебільшого вміщався на дві сторінки A4 */
+@media print { .ws { zoom: .9; max-width: calc(186mm / .9); padding-block: 0; } }

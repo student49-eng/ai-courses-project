@@ -310,8 +310,9 @@
   }
 
   function optionHtml(o, i) {
-    var inner = o.art ? ART(o.art) : '<span class="lx-glyph ' + (o.text.length > 2 ? 'lx-glyph--word' : 'child-number') + '" aria-hidden="true">' + esc(o.text) + '</span>';
-    if (o.arts) inner = '<span class="lx-mini">' + o.arts.map(function (k) { return ART(k); }).join('') + '</span>';
+    var inner = o.arts ? '<span class="lx-mini">' + o.arts.map(function (k) { return ART(k); }).join('') + '</span>'
+      : o.art ? ART(o.art)
+      : '<span class="lx-glyph ' + (String(o.text).length > 2 ? 'lx-glyph--word' : 'child-number') + '" aria-hidden="true">' + esc(o.text) + '</span>';
     return '<button class="sk-choice lx-choice" type="button" data-i="' + i + '" aria-label="' + esc(o.label || o.text) + '">' + inner + '</button>';
   }
   function badge(btn, ok) {

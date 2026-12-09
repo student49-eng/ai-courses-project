@@ -28,7 +28,8 @@
   function glyph(t) { return '<span class="ws-glyph">' + esc(t) + '</span>'; }
   function option(o) {
     var inner = o.art ? ART(o.art) : o.arts ? '<span class="ws-mini">' + o.arts.map(function (k) { return ART(k); }).join('') + '</span>' : glyph(o.text);
-    return '<span class="ws-box" role="img" aria-label="' + esc(o.label || o.text) + '">' + inner + '</span>';
+    var word = !o.art && !o.arts && o.text && o.text.length > 2;
+    return '<span class="ws-box' + (word ? ' ws-box--word' : '') + '" role="img" aria-label="' + esc(o.label || o.text) + '">' + inner + '</span>';
   }
 
   function scene(sc) {
@@ -55,7 +56,7 @@
     choose: function (s) {
       var multi = [].concat(s.answer).length > 1;
       var answersAreText = s.options[0] && s.options[0].text;
-      var doText = s.paper ? s.paper : /зайве/i.test(s.title) ? 'Обведи зайву картинку.' : multi ? 'Обведи всі правильні картинки.' : answersAreText ? 'Обведи правильну відповідь.' : 'Обведи правильну картинку.';
+      var doText = s.paper ? s.paper : /зайве/i.test(s.title) ? 'Обведи зайву картинку.' : multi ? (answersAreText ? 'Обведи всі правильні відповіді.' : 'Обведи всі правильні картинки.') : answersAreText ? 'Обведи правильну відповідь.' : 'Обведи правильну картинку.';
       return [doText, scene(s.scene) + '<div class="ws-row">' + s.options.map(option).join('') + '</div>'];
     },
     memory: function (s) {
@@ -72,6 +73,13 @@
     },
     order: function (s) {
       var shuffled = shuffle(s.items.map(function (_, i) { return i; }), s.items.length * 5 + 3);
+      var words = s.items[0].text && s.items.some(function (it) { return it.text.length > 2; });
+      if (words || (s.items[0].text && s.paper)) {
+        return [s.paper || 'Пронумеруй слова по черзі, а потім прочитай або перепиши все разом.',
+          (s.picture ? '<div class="ws-scene">' + art(s.picture, s.pictureLabel, 'ws-art--lg') + '</div>' : '') +
+          '<div class="ws-row">' + shuffled.map(function (i) { return '<span class="ws-num-item"><span class="ws-box ws-box--word">' + glyph(s.items[i].text) + '</span><span class="ws-circle"></span></span>'; }).join('') + '</div>' +
+          (s.paper ? '' : '<p class="ws-letters">Моє речення: <span class="ws-line ws-line--long"></span></p>')];
+      }
       if (s.items[0].text) {
         return ['Впиши букви в клітинки, щоб вийшло слово.',
           (s.picture ? '<div class="ws-scene">' + art(s.picture, s.pictureLabel, 'ws-art--lg') + '</div>' : '') +
@@ -126,13 +134,14 @@
         '<p class="ws-do">' + esc(r[0]) + '</p>' + r[1] + '</section>';
     });
 
-    html += '<section class="ws-task ws-task--offline"><h2 class="ws-task__title">Без аркуша</h2><ul class="ws-offline">' +
-      offline.map(function (s) { return '<li><b>' + esc(s.kind) + ': ' + esc(s.title) + '.</b> ' + esc(s.adult) + '</li>'; }).join('') +
-      (l.home ? '<li><b>До наступного уроку.</b> ' + esc(l.home) + '</li>' : '') + '</ul></section>';
-
-    html += '<section class="ws-task ws-treasure"><div><h2 class="ws-task__title">Мій скарб</h2><p class="ws-do">Намалюй або розфарбуй скарб, який ти сьогодні знайшов(ла).</p></div>' +
-      '<span class="ws-treasure__box">' + art(l.reward || 'star', 'Скарб уроку', 'ws-art--ghost') + '</span></section>' +
-      '<footer class="ws-foot">Безкоштовний аркуш програми «Скарбничка знань» · урок ' + num + ' · ' + esc(prog.title.toLowerCase()) + '</footer>';
+    /* Завершення аркуша: «Без аркуша» і «Мій скарб» в одному блоці, щоб урок уміщався на дві сторінки */
+    html += '<section class="ws-task ws-task--offline ws-close"><div class="ws-close__main"><h2 class="ws-task__title">Без аркуша</h2><ul class="ws-offline">' +
+      offline.map(function (s) { return '<li><b>' + esc(s.kind) + ': ' + esc(s.title) + (/[.!?…]$/.test(s.title) ? '' : '.') + '</b> ' + esc(s.adult) + '</li>'; }).join('') +
+      (l.home ? '<li><b>До наступного уроку.</b> ' + esc(l.home) + '</li>' : '') + '</ul></div>' +
+      '<div class="ws-treasure"><h2 class="ws-task__title">Мій скарб</h2>' +
+      '<span class="ws-treasure__box">' + art(l.reward || 'star', 'Скарб уроку', 'ws-art--ghost') + '</span>' +
+      '<p class="ws-treasure__do">Розфарбуй скарб, який ти сьогодні знайшов(ла).</p></div>' +
+      '<footer class="ws-foot">Безкоштовний аркуш програми «Скарбничка знань» · урок ' + num + ' · ' + esc(prog.title.toLowerCase()) + '</footer></section>';
 
     root.innerHTML = html;
   }
