@@ -334,6 +334,29 @@
     return svg(rg(g, '#FFE9A8', '#F5B83A'), shadow(24) + '<circle cx="40" cy="40" r="30" fill="url(#' + g + ')"/>' + f);
   };
 
+  /* Осінь: гарбуз, виноград, жолудь, хмаринка з дощем, картопля */
+  A.pumpkin = function () {
+    var g = uid();
+    return svg(rg(g, '#FFC27A', '#D9600A'), shadow(26) + '<ellipse cx="26" cy="46" rx="15" ry="22" fill="url(#' + g + ')"/><ellipse cx="54" cy="46" rx="15" ry="22" fill="url(#' + g + ')"/><ellipse cx="40" cy="46" rx="15" ry="24" fill="url(#' + g + ')"/><path d="M40 22C40 16 42 12 46 10" stroke="#5E7A2B" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M44 18C50 12 58 14 60 16C55 21 49 21 44 18Z" fill="#3FA55B"/><path d="M22 36a10 10 0 0 1 6-8" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".45"/>');
+  };
+  A.grapes = function () {
+    var g = uid(), b = '';
+    [[32, 26], [48, 26], [24, 38], [40, 38], [56, 38], [32, 50], [48, 50], [40, 62]].forEach(function (p) { b += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="9" fill="url(#' + g + ')"/>'; });
+    return svg(rg(g, '#C9A8FF', '#5A32B8'), shadow(16) + '<path d="M40 18V8" stroke="#7A4A1E" stroke-width="4" stroke-linecap="round"/><path d="M42 12C48 5 58 7 60 9C55 15 48 15 42 12Z" fill="#3FA55B"/>' + b + '<circle cx="29" cy="23" r="2.4" fill="#fff" opacity=".55"/>');
+  };
+  A.acorn = function () {
+    var g = uid(), c = uid();
+    return svg(rg(g, '#F0B26A', '#A0632B') + lg(c, '#B98552', '#6E4220'), shadow(16) + '<path d="M22 38H58V44C58 60 50 70 40 72C30 70 22 60 22 44Z" fill="url(#' + g + ')"/><path d="M16 38C16 24 28 18 40 18S64 24 64 38Q64 42 60 42H20Q16 42 16 38Z" fill="url(#' + c + ')"/><path d="M40 18V9" stroke="#6E4220" stroke-width="5" stroke-linecap="round"/><path d="M26 30H54M24 36H56" stroke="#5A3418" stroke-width="2" stroke-linecap="round" opacity=".45"/><path d="M30 50a10 10 0 0 0 4 10" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".4"/>');
+  };
+  A.cloud = function () {
+    var g = uid();
+    return svg(lg(g, '#FFFFFF', '#B9CBE0'), '<path d="M20 50Q8 50 8 40Q8 30 19 29Q21 16 35 16Q46 16 50 25Q54 22 59 23Q72 25 72 38Q72 50 60 50Z" fill="url(#' + g + ')" stroke="#9FB4CC" stroke-width="2"/><path d="M24 58L21 66M40 58L37 68M56 58L53 66" stroke="#2B8FD0" stroke-width="4" stroke-linecap="round"/>');
+  };
+  A.potato = function () {
+    var g = uid();
+    return svg(rg(g, '#F2D29A', '#B98A3E'), shadow(24) + '<path d="M14 46C10 30 24 20 40 22C56 18 72 28 68 44C66 60 50 66 38 64C24 64 16 58 14 46Z" fill="url(#' + g + ')"/><circle cx="30" cy="38" r="2" fill="#8A6424" opacity=".6"/><circle cx="48" cy="34" r="1.8" fill="#8A6424" opacity=".6"/><circle cx="54" cy="50" r="2" fill="#8A6424" opacity=".6"/><circle cx="36" cy="54" r="1.6" fill="#8A6424" opacity=".6"/><path d="M22 36a12 12 0 0 1 8-8" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".45"/>');
+  };
+
   /* Герої (тимчасові заглушки за правилами системи) */
   A.bunny = function (pose) {
     var g = uid(), p = pose || '';
