@@ -149,6 +149,7 @@ function Page([string]$base, [string]$current, [string]$title, [string]$desc, [s
   <link rel="stylesheet" href="${base}design-system/tokens.css">
   <link rel="stylesheet" href="${base}design-system/components/bundle.css">
   <link rel="stylesheet" href="${base}assets/site.css">
+  <link rel="stylesheet" href="${base}assets/motion.css">
 </head>
 <body class="sk-root">
 <div class="site">
@@ -184,6 +185,8 @@ $main
     </div>
   </footer>
 </div>
+<script src="${base}assets/motion-art.js"></script>
+<script src="${base}assets/motion.js"></script>
 </body>
 </html>
 "@
