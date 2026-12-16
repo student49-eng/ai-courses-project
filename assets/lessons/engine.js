@@ -44,13 +44,30 @@
   function pick(list, i) { return list[i % list.length]; }
 
   function storeKey(p) { return 'sk-progress-' + p; }
+  // Свята переїхали з тижня 25 у тиждень 26; старий номер 25-2 тепер має інший урок.
+  // Разове перенесення: позначку старого свята переносимо на його новий номер.
+  var MOVED_IDS = { '5': { '5-w25-2': '5-w26-4' }, '6': { '6-w25-2': '6-w26-5' } };
+  var PROGRESS_VERSION = 2;
+  function migrateProgress(p, done) {
+    var moved = MOVED_IDS[p] || {};
+    return done.map(function (id) { return moved[id] || id; });
+  }
+  function writeProgress(p, done) {
+    try { localStorage.setItem(storeKey(p), JSON.stringify({ v: PROGRESS_VERSION, done: done })); } catch (e) { /* без збереження */ }
+  }
   function loadProgress(p) {
-    try { var v = JSON.parse(localStorage.getItem(storeKey(p)) || '{}'); return { done: v.done || [] }; } catch (e) { return { done: [] }; }
+    try {
+      var raw = localStorage.getItem(storeKey(p));
+      var v = JSON.parse(raw || '{}');
+      var done = v.done || [];
+      if (raw && (v.v || 1) < PROGRESS_VERSION) { done = migrateProgress(p, done); writeProgress(p, done); }
+      return { done: done };
+    } catch (e) { return { done: [] }; }
   }
   function saveDone(p, id) {
     var pr = loadProgress(p);
     if (pr.done.indexOf(id) < 0) pr.done.push(id);
-    try { localStorage.setItem(storeKey(p), JSON.stringify(pr)); } catch (e) { /* без збереження */ }
+    writeProgress(p, pr.done);
   }
 
   function allLessons(prog) {
